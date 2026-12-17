@@ -312,7 +312,15 @@ def paper_html(content):
               '<p style="margin:0 0 8px;font-size:14px;font-weight:600;color:' + BLUE + ';">论文信息</p>'
               '<p style="margin:0 0 9px;font-size:14px;line-height:1.8;color:#3e4854;">' + edit(paper['english_title']) + '</p>'
               '<p style="margin:0 0 5px;font-size:12px;line-height:1.9;color:#78828e;">' +
-              edit('*' + paper['journal'] + '* · ' + zh_date(paper['published']) + '在线发表') + '<br>' + edit(paper['authors_short']))
+              edit('*' + paper['journal'] + '* · ' + zh_date(paper['published']) + '在线发表'))
+    role_lines = []
+    for key, role in (('first_authors', '第一作者'), ('corresponding_authors', '通讯作者')):
+        names = paper.get(key, [])
+        if names:
+            label = '共同' + role if len(names) > 1 else role
+            role_lines.append(label + '：' + '、'.join(names))
+    for line in role_lines or [paper['authors_short']]:
+        result += '<br>' + edit(line)
     if paper.get('doi'):
         result += '<br>DOI：' + edit(paper['doi'])
     result += ('</p><p style="margin:8px 0 0;font-size:12px;line-height:1.7;"><a data-link="paper" href="' + esc(paper['url']) +

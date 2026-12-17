@@ -30,7 +30,7 @@ try:
 except ImportError as exc:
     raise SystemExit('Missing dependency: install requirements.txt (PyMuPDF, beautifulsoup4, Pillow).') from exc
 
-VERSION = '3.0.0'
+VERSION = '3.1.0'
 SKILL = Path(__file__).resolve().parents[1]
 ASSETS = SKILL / 'assets'
 

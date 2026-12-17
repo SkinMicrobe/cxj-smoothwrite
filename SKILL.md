@@ -2,7 +2,7 @@
 name: smoothwrite
 description: 接收用户提供的本期论文 PDF、两条指定往期推荐及对应图片、本期期刊官网截图，按已确认的 SMOOTH 蓝橙模板、写法和文风，生成可编辑、可离线分享、可一键复制粘贴进微信公众号编辑器的 HTML。适用于“按模板做这篇论文”“PDF和截图生成公众号”“SMOOTH成果推送”及现有推文修改。
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
 # smoothwrite
